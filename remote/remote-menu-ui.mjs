@@ -1,4 +1,5 @@
 import {createScreenSchedule} from "./screen-schedule.mjs";
+import {createWebcamView} from "./webcam.mjs";
 import {MENU_SIDE_EFFECTS} from "./remote-menu-routing.mjs";
 import {Remote} from "./remote.mjs";
 
@@ -1116,6 +1117,11 @@ function registerMenuElementAssembly (remote) {
         case "screen-schedule":
           item.classList.add("screen-schedule-card");
           item.append(createScreenSchedule());
+          break;
+
+        case "webcam":
+          item.classList.add("webcam-card");
+          item.append(createWebcamView());
           break;
 
 

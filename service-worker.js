@@ -1,7 +1,8 @@
-const CACHE_NAME = "mmm-remote-control-v6.0.0-screen-schedule-1";
+const CACHE_NAME = "mmm-remote-control-v6.0.0-webcam-2";
 const urlsToCache = [
   "./remote.html",
   "./modules/MMM-Remote-Control/remote/screen-schedule.mjs",
+  "./modules/MMM-Remote-Control/remote/webcam.mjs",
   "./css/main.css",
   "./css/roboto.css",
   "./css/font-awesome.css",
@@ -42,7 +43,7 @@ addEventListener("install", (event) => {
 
 // Cache and return requests
 addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") {
+  if (event.request.method !== "GET" || new URL(event.request.url).pathname === "/remote-webcam.mjpg") {
     return;
   }
 
