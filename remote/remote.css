@@ -1384,3 +1384,14 @@ pre {
 .screen-schedule-form p { margin: 0; font-size: 15px; line-height: 1.5; white-space: normal; }
 .screen-schedule-note { color: #bbb; }
 .screen-schedule-form :focus-visible { outline: 2px solid #8ab4f8; outline-offset: 3px; }
+
+/* Live webcam view (Camera menu). Streams only while visible. */
+.webcam-card { flex-wrap: wrap; cursor: default; min-width: 0; }
+.webcam-view { width: 100%; min-width: 0; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 0 0; }
+.webcam-frame { position: relative; box-sizing: border-box; width: 100%; min-width: 0; aspect-ratio: 4 / 3; background: #0b0b0b; border: 1px solid #333; border-radius: 10px; overflow: hidden; }
+.webcam-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.webcam-view:not(.is-live) .webcam-frame img { visibility: hidden; }
+.webcam-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; padding: 16px; text-align: center; color: #bbb; font-size: 15px; line-height: 1.4; white-space: normal; }
+.webcam-status[hidden] { display: none; }
+.webcam-view button { box-sizing: border-box; width: 100%; min-height: 44px; border: 1px solid #666; border-radius: 8px; padding: 10px 14px; background: #333; color: #fff; font: inherit; cursor: pointer; }
+.webcam-view button:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 3px; }
